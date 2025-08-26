@@ -1,0 +1,43 @@
+# 🐍 Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+*.egg
+*.log
+
+# 🧪 Test & coverage
+htmlcov/
+.coverage
+.cache/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# 📦 Virtual environments
+.venv/
+venv/
+env/
+
+# 🐳 Docker & environment
+.env
+.env.*
+*.db
+*.sqlite3
+docker-compose.override.yml
+
+# 🧠 IDEs & editors
+.idea/              # PyCharm
+*.iml               # IntelliJ module files
+.vscode/            # VSCode
+.cursor/            # Cursor
+
+# 📄 OS & misc
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

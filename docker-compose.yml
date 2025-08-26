@@ -1,0 +1,35 @@
+# Location: docker-compose.yml
+
+version: "3.9"
+
+services:
+  # FastAPI application service
+  app:
+    build: .  # Build from Dockerfile in current directory
+    container_name: smart-moderator-app
+    ports:
+      - "8000:8000"  # Map host port to container port
+    environment:
+      DATABASE_URL: postgresql+asyncpg://moderator:moderator123@db:5432/moderation
+    volumes:
+      - .:/app  # Mount local project directory into container
+    depends_on:
+      - db  # Wait for db service before starting
+
+  # PostgreSQL database service
+  db:
+    image: postgres:15
+    container_name: smart-moderator-db
+    restart: always
+    environment:
+      POSTGRES_USER: moderator
+      POSTGRES_PASSWORD: moderator123
+      POSTGRES_DB: moderation
+    ports:
+      - "5432:5432"  # Expose PostgreSQL port
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persist data
+
+# Named volume for PostgreSQL persistence
+volumes:
+  postgres_data:

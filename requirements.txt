@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+sqlalchemy
+asyncpg
+aiosqlite
+requests
+python-dotenv
+pydantic
+pydantic[email]
+openai>=1.30.0
